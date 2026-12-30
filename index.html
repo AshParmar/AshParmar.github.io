@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Kumar (Ashiish Parmar) — Multimodal Medical AI Research</title>
+  <meta name="description" content="Ashish Kumar (Ashiish Parmar) — B.Tech AI & Data Science researcher focusing on Multimodal Medical AI, Medical Imaging & Vision-Language Grounding, Clinical NLP / Medical RAG, and Uncertainty-Aware Clinical AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-soft: #f5f7f9;
+      --ink: #12171f;
+      --body: #2d3644;
+      --muted: #556171;
+      --subtle: #788496;
+      --border: #e4e8ee;
+      --accent: #0f4c5c;
+      --accent-hover: #0b3a47;
+      --accent-soft: #eef5f7;
+      --accent-border: #cfe2e8;
+      --published-bg: #e7f6ee;
+      --published-fg: #13633c;
+      --accepted-bg: #e8f1fa;
+      --accepted-fg: #174c82;
+      --prep-bg: #f4f0e6;
+      --prep-fg: #6b5324;
+      --max-w: 880px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    a:hover { opacity: 0.8; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Top Nav */
+    .topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topnav .brand {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .topnav .brand span {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--subtle);
+      margin-left: 6px;
+    }
+    .topnav nav {
+      display: flex;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .topnav nav a { color: var(--muted); }
+    .topnav nav a:hover { color: var(--accent); opacity: 1; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 164px;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid var(--accent-border);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #168057;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero .aka {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+    .hero .subtitle {
+      font-size: 14.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .hero .bio {
+      color: var(--body);
+      margin-bottom: 22px;
+    }
+    .hero .bio strong { color: var(--ink); font-weight: 600; }
+
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 164px;
+      height: 164px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 30, 45, 0.07);
+      display: block;
+    }
+    .avatar-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--subtle);
+      text-align: center;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      opacity: 1;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* Section */
+    section { margin-bottom: 48px; }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Research interests strip */
+    .interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--body);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+
+    /* Cards */
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #cbd5e1; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .paper-title {
+      font-size: 15.8px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+      flex: 1;
+      min-width: 240px;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.published { background: var(--published-bg); color: var(--published-fg); }
+    .badge.accepted { background: var(--accepted-bg); color: var(--accepted-fg); }
+    .badge.prep { background: var(--prep-bg); color: var(--prep-fg); }
+
+    .authors {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .authors strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .venue {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+    .summary {
+      font-size: 14px;
+      color: var(--body);
+      margin-bottom: 12px;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 13px;
+    }
+    .metric {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: #1f2b38;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      align-items: center;
+    }
+    .card-links .note {
+      color: var(--subtle);
+      font-weight: 400;
+      font-size: 12.5px;
+    }
+    .bib-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .bib-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .bib-box {
+      display: none;
+      margin-top: 12px;
+      background: #141923;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .bib-box.open { display: block; }
+
+    /* Experience & Projects */
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .item-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--subtle);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .bullets {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--body);
+    }
+    .bullets li { margin-bottom: 5px; }
+
+    /* Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .skill-group h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .skill-group p {
+      font-size: 13.5px;
+      color: var(--body);
+      margin-bottom: 13px;
+    }
+    .skill-group p:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 26px 16px 60px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .avatar-wrap {
+        order: -1;
+        align-items: flex-start;
+      }
+      .avatar { width: 120px; height: 120px; }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topnav">
+      <div class="brand">Ashish Kumar <span>/ Ashiish Parmar</span></div>
+      <nav>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#systems">Systems</a>
+        <a href="#background">Background</a>
+        <a href="Ashish_Kumar_CV.pdf" target="_blank">CV (PDF)</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="availability-pill">
+          <span class="dot"></span>
+          Available Mid-Jan 2027 · Research Internships / RA (Delhi-NCR or Remote)
+        </div>
+        <h1>Ashish Kumar</h1>
+        <div class="aka">Professionally known as <strong>Ashiish Parmar</strong> · New Delhi, India</div>
+        <div class="subtitle">
+          B.Tech in Artificial Intelligence &amp; Data Science (2023–2027) &middot; VIPS-TC, GGSIPU &middot; GATE DA 2026 Qualified
+        </div>
+        <p class="bio">
+          I am an AI undergraduate and research-oriented engineer working on
+          <strong>Multimodal Medical AI, Medical Imaging &amp; Vision-Language Grounding, Clinical NLP / Medical RAG, and Uncertainty-Aware Clinical Decision Support</strong>.
+          My research focuses on making healthcare models spatially aligned, calibrated against diagnostic ambiguity, and resistant to hallucination and confirmation bias.
+        </p>
+        <div class="links-row">
+          <a class="btn primary" href="Ashish_Kumar_CV.pdf" target="_blank">Download 1-Page CV</a>
+          <a class="btn" href="mailto:ashiishparmar.devs@gmail.com">Email</a>
+          <a class="btn" href="https://github.com/AshParmar" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/ashparmarr/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://link.springer.com/chapter/10.1007/978-3-032-30008-9_36" target="_blank" rel="noopener">Springer</a>
+        </div>
+      </div>
+
+      <div class="avatar-wrap">
+        <img class="avatar" src="avatar.jpg" alt="Ashish Kumar (Ashiish Parmar)" />
+        <div class="avatar-caption">CGPA 8.35/10 · GATE DA '26</div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <h2>Research Interests</h2>
+      <div class="interests">
+        <span class="tag">Multimodal Medical AI &amp; Digital Health</span>
+        <span class="tag">Medical Imaging &amp; Vision-Language Grounding</span>
+        <span class="tag">Clinical NLP &amp; Medical RAG</span>
+        <span class="tag">Hallucination &amp; Bias Mitigation</span>
+        <span class="tag">Uncertainty-Aware Clinical Decision Support</span>
+        <span class="tag">Multilingual &amp; Low-Resource NLP</span>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications &amp; Research Manuscripts</h2>
+      <div class="stack-list">
+
+        <!-- Paper 1: Synaura -->
+        <article class="card">
+          <div class="card-top">
+            <div class="paper-title">
+              A Hybrid Dense Embedding Retrieval and Type-2 Fuzzy Logic Enhanced Retrieval-Augmented Generation Framework for Radiographic Analysis (Synaura)
+            </div>
+            <span class="badge accepted">Accepted &middot; In Press</span>
+          </div>
+          <div class="authors">
+            <strong>Ashish Kumar</strong> (First Author), Sonakshi Vij, Oscar Castillo
+          </div>
+          <div class="venue">
+            Journal of Multiple-Valued Logic and Soft Computing (International Journal)
+          </div>
+          <p class="summary">
+            Multi-stage evidence-grounded radiology report generation framework addressing hallucination, confirmation bias, and what we identify as the <em>Vanilla RAG Penalty</em>. Combines Grad-CAM anatomical text grounding, BM25+FAISS hybrid retrieval, Dual-Path Evidence Retrieval (DER) for supporting vs. counterfactual clinical evidence, Type-2 Fuzzy uncertainty intervals, and structured refinement evaluated on MIMIC-CXR.
+          </p>
+          <div class="metrics">
+            <span class="metric">CheXbert-F1: 0.406 &rarr; 0.521</span>
+            <span class="metric">Region-F1: 0.460 &rarr; 0.720</span>
+            <span class="metric">MeanSim@1: 0.915 &rarr; 0.969</span>
+            <span class="metric">RadGraph-F1: recovered 0.361 &rarr; 0.407</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/AshParmar/Synaura" target="_blank" rel="noopener">Code (GitHub) &rarr;</a>
+            <a href="https://synaura.vercel.app/" target="_blank" rel="noopener">Live Demo &rarr;</a>
+            <button class="bib-btn" onclick="toggleBib('bib-synaura')">BibTeX</button>
+            <span class="note">Accepted manuscript available upon request</span>
+          </div>
+          <div id="bib-synaura" class="bib-box">@article{kumar2027synaura,
+  title   = {A Hybrid Dense Embedding Retrieval and Type-2 Fuzzy Logic Enhanced Retrieval-Augmented Generation Framework for Radiographic Analysis},
+  author  = {Kumar, Ashish and Vij, Sonakshi and Castillo, Oscar},
+  journal = {Journal of Multiple-Valued Logic and Soft Computing},
+  note    = {Accepted, In Press},
+  year    = {2027}
+}</div>
+        </article>
+
+        <!-- Paper 2: IndiMarathi -->
+        <article class="card">
+          <div class="card-top">
+            <div class="paper-title">
+              Leveraging Fine-Tuned Transformers and Ensemble Learning for High-Accuracy Marathi Sentiment Classification
+            </div>
+            <span class="badge published">Published &middot; Springer</span>
+          </div>
+          <div class="authors">
+            Sonakshi Vij, <strong>Ashish Kumar</strong>, Jatin, Prince Pathak
+          </div>
+          <div class="venue">
+            Springer Nature &mdash; Lecture Notes in Networks and Systems (Innovative Computing and Communications / ICICC)
+          </div>
+          <p class="summary">
+            Systematic comparative evaluation of lexicon methods, classical ML, deep learning, and Indic/multilingual transformers (MuRIL, Marathi-BERT, Marathi-ALBERT, XLM-R, mBERT) with soft-voting ensembling on L3Cube MahaSent-MD for low-resource Marathi sentiment analysis, releasing translated resources and reproducible code.
+          </p>
+          <div class="metrics">
+            <span class="metric">Ensemble Accuracy: 90.8%</span>
+            <span class="metric">L3Cube MahaSent-MD</span>
+            <span class="metric">MuRIL · Marathi-BERT · XLM-R</span>
+          </div>
+          <div class="card-links">
+            <a href="https://link.springer.com/chapter/10.1007/978-3-032-30008-9_36" target="_blank" rel="noopener">Springer Chapter (DOI) &rarr;</a>
+            <a href="https://github.com/AshParmar/IndiMarathi" target="_blank" rel="noopener">Code &amp; Data (GitHub) &rarr;</a>
+            <button class="bib-btn" onclick="toggleBib('bib-marathi')">BibTeX</button>
+          </div>
+          <div id="bib-marathi" class="bib-box">@incollection{vij2026marathi,
+  title     = {Leveraging Fine-Tuned Transformers and Ensemble Learning for High-Accuracy Marathi Sentiment Classification},
+  author    = {Vij, Sonakshi and Kumar, Ashish and Jatin and Pathak, Prince},
+  booktitle = {Innovative Computing and Communications (LNNS)},
+  publisher = {Springer Nature Switzerland},
+  doi       = {10.1007/978-3-032-30008-9_36}
+}</div>
+        </article>
+
+        <!-- Paper 3: Knee OA -->
+        <article class="card">
+          <div class="card-top">
+            <div class="paper-title">
+              Deep Feature Learning with Fuzzy and Neutrosophic Classifiers for Automated Knee Osteoarthritis Severity Grading
+            </div>
+            <span class="badge prep">Manuscript in Preparation</span>
+          </div>
+          <div class="authors">
+            Sonakshi Vij, <strong>Ashish Kumar</strong>, Oscar Castillo, Jatin, Prince Pathak
+          </div>
+          <div class="venue">
+            Fixed-backbone controlled decision-head ablation under severe medical class imbalance (5,778 train / 1,656 test OAI-derived radiographs)
+          </div>
+          <p class="summary">
+            Controlled benchmark comparing Linear, Takagi–Sugeno Fuzzy, Spherical Fuzzy, and dual-pathway Neutrosophic (Truth, Indeterminacy, Falsity) decision heads on ResNet18 under identical cross-entropy training. Shows that T–S and Spherical heads collapse completely on the 3%-minority Grade-4 (severe) class (0% recall), while explicit indeterminacy modeling substantially improves severe-case recall.
+          </p>
+          <div class="metrics">
+            <span class="metric">Grade-4 Recall: 64.7% &rarr; 88.2%</span>
+            <span class="metric">Test Accuracy: 59.06% &rarr; 62.20%</span>
+            <span class="metric">T–S &amp; Spherical Grade-4: 0.0%</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/AshParmar/Knee_schy" target="_blank" rel="noopener">Experiment Code (GitHub) &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience &amp; Shipped Products</h2>
+      <div class="stack-list">
+        <div class="card">
+          <div class="item-header">
+            <div class="item-title">Co-Founder &amp; Technical Lead &mdash; Cynaura (Independent AI Venture)</div>
+            <div class="item-meta">Dec 2026 – Present</div>
+          </div>
+          <ul class="bullets" style="margin-bottom:10px;">
+            <li><strong>Cynaura Whispers (Sole Builder):</strong> Architected and published an AI Chat Translator &amp; Reply Companion live on the Microsoft Edge Add-ons Store for multilingual real-time translation and contextual replies.</li>
+            <li><strong>Cynaura Studio (Co-Creator):</strong> Co-launched a local-first browser workspace offering privacy-preserving document, coding, and developer utilities without server uploads.</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://microsoftedge.microsoft.com/addons/detail/cynaura-whispers-%E2%80%94-ai-cha/fagjdbfpeepjbfkkhojbncligdplnpbb?hl=en-US" target="_blank" rel="noopener">Edge Add-on Store &rarr;</a>
+            <a href="https://c-whispers.pages.dev" target="_blank" rel="noopener">Cynaura Whispers Web &rarr;</a>
+            <a href="https://cynaura.site/" target="_blank" rel="noopener">Cynaura Studio &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="item-header">
+            <div class="item-title">AI Engineer Intern &mdash; Spiritual Data</div>
+            <div class="item-meta">Remote · LLM Systems &amp; Evaluation</div>
+          </div>
+          <ul class="bullets">
+            <li>Built LLM-powered conversational and retrieval workflows using LangChain with structured prompt routing and context validation.</li>
+            <li>Designed automated evaluation pipelines to measure response faithfulness, retrieval consistency, and reasoning reliability across iterations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems">
+      <h2>Selected AI Systems &amp; Honors</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="item-header">
+            <div class="item-title">Horizon</div>
+            <div class="item-meta">Best Idea Award · IIT Delhi</div>
+          </div>
+          <p class="summary" style="margin-bottom:12px;">
+            LangGraph + Composio agentic recruitment automation system built at the <strong>Composio &times; Chirality Lab Hackathon (IIT Delhi)</strong> for automated resume parsing and end-to-end screening workflow orchestration.
+          </p>
+          <div class="card-links">
+            <a href="https://github.com/AshParmar/horizon" target="_blank" rel="noopener">Code &rarr;</a>
+            <a href="https://horizon-seven-woad.vercel.app" target="_blank" rel="noopener">Showcase &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="item-header">
+            <div class="item-title">Emerald</div>
+            <div class="item-meta">FastAPI · Gemini Live · TS</div>
+          </div>
+          <p class="summary" style="margin-bottom:12px;">
+            Full-stack Turborepo monorepo combining a FastAPI + SQLModel + Gemini Live / Vertex AI WebSocket backend with resume parsing, real-time voice interviews, and automated evaluation report generation.
+          </p>
+          <div class="card-links">
+            <a href="https://github.com/AshParmar/emerald" target="_blank" rel="noopener">Code &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="background">
+      <h2>Education &amp; Technical Stack</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="skill-group">
+            <h3>Education</h3>
+            <p>
+              <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong><br />
+              Vivekananda Institute of Professional Studies – Technical Campus (VIPS-TC), affiliated with GGSIPU, New Delhi<br />
+              2023 – May 2027 (Expected) &middot; CGPA: <strong>8.35 / 10</strong> (6th Sem; projected 8.5+)
+            </p>
+            <h3>Standardized Qualification</h3>
+            <p>
+              <strong>GATE 2026 Qualified</strong> — Data Science &amp; Artificial Intelligence (DA)
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="skill-group">
+            <h3>Deep Learning, NLP &amp; Retrieval</h3>
+            <p>PyTorch, TensorFlow, Keras, Hugging Face Transformers, LangChain, LangGraph, FAISS, BM25, Scikit-learn, OpenCV, NumPy, Pandas</p>
+            <h3>Engineering &amp; Infrastructure</h3>
+            <p>Python, TypeScript, FastAPI, Next.js, PostgreSQL, Redis, Celery, Docker, Linux, CUDA, Pytest, Git</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026–2027 Ashish Kumar (Ashiish Parmar) &middot; New Delhi, India</div>
+      <div>
+        <a href="mailto:ashiishparmar.devs@gmail.com">Email</a> &middot;
+        <a href="https://github.com/AshParmar" target="_blank" rel="noopener">GitHub</a> &middot;
+        <a href="https://www.linkedin.com/in/ashparmarr/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+        <a href="Ashish_Kumar_CV.pdf" target="_blank">CV (PDF)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleBib(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
